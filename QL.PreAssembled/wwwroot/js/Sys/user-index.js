@@ -65,6 +65,9 @@
                     confirmPassword: [
                         { required: true, message: '', trigger: 'blur' },
                         { validator: validatePass, trigger: 'blur' }
+                    ],
+                    mobile: [
+                        { required: true, whitespace: true, message: '', trigger: 'blur' }
                     ]
                 },
                 roleOptions: [],
@@ -86,6 +89,7 @@
             this.formRules.account[0].message = this.$t('validation.required');
             this.formRules.password[0].message = this.$t('app.passwordPlaceholder');
             this.formRules.confirmPassword[0].message = this.$t('sys.user.confirmPasswordPlaceholder');
+            this.formRules.mobile[0].message = this.$t('sys.user.mobileRequired');
             this.loadList();
             this.loadRoleOptions();
         },

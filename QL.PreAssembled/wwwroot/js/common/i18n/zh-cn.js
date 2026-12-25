@@ -480,6 +480,7 @@ var zhCnMessages = {
             confirmPasswordPlaceholder: '请再次输入密码',
             rolePlaceholder: '请选择角色（可多选）',
             mobilePlaceholder: '请输入电话',
+            mobileRequired: '请输入手机号',
             emailPlaceholder: '请输入邮箱',
             // 查询用户弹窗
             queryUser: '查询用户',

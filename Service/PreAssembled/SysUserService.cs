@@ -82,6 +82,25 @@ namespace Service.PreAssembled
 
         public int SaveUser(SysUserSaveDTO dto)
         {
+            if (dto == null)
+            {
+                throw new Exception("请求参数不能为空");
+            }
+
+            // 校验：手机号必填且不能重复（单点登录按手机号匹配用户）
+            if (string.IsNullOrWhiteSpace(dto.Mobile))
+            {
+                throw new Exception("手机号不能为空");
+            }
+            dto.Mobile = dto.Mobile.Trim();
+
+            var mobileExists = Db.Query<sys_userinfo>()
+                .Any(a => a.Status != -1 && a.Mobile == dto.Mobile && a.ID != dto.ID);
+            if (mobileExists)
+            {
+                throw new Exception("手机号已被其他用户使用，请更换");
+            }
+
             // 校验：登录账号不能重复
             if (!string.IsNullOrEmpty(dto.Account))
             {
@@ -310,6 +329,39 @@ namespace Service.PreAssembled
                 });
                 return list;
             }
+        }
+
+        /// <summary>
+        /// 单点登录：按手机号查询已提交（可用）用户
+        /// </summary>
+        public List<sys_userinfo> GetSubmittedUsersByMobile(string mobile)
+        {
+            return Db.Query<sys_userinfo>()
+                .Where(a => a.Status == StatusSubmit && a.Mobile == mobile)
+                .ToList();
+        }
+
+        /// <summary>
+        /// 单点登录：按员工编号查询已提交（可用）用户
+        /// </summary>
+        public List<sys_userinfo> GetSubmittedUsersByEmpNo(string empNo)
+        {
+            return Db.Query<sys_userinfo>()
+                .Where(a => a.Status == StatusSubmit && a.EmpNo == empNo)
+                .ToList();
+        }
+
+        /// <summary>
+        /// 单点登录：更新最后登录时间
+        /// </summary>
+        public bool UpdateLastLoginTime(int userId)
+        {
+            var user = Db.Query<sys_userinfo>().FirstOrDefault(a => a.ID == userId && a.Status == StatusSubmit);
+            if (user == null) return false;
+
+            user.LastLoginTime = DateTime.Now;
+            Db.Save();
+            return true;
         }
 
         public async Task<LoginUserInfoDTO> ValidUser(string account, string pwdhashed)

@@ -318,6 +318,7 @@
                 finally {
                     localStorage.removeItem('authToken');
                     localStorage.removeItem('userName');
+                    localStorage.removeItem('userAccount');
                     window.location.href = '/Home/Login';
                 }
             }
@@ -383,14 +384,14 @@
                 currentLang.value = initLang;
                 loadMenus();
 
+                // 先从本地缓存回显，再始终从服务端刷新，避免单点登录切换账号后仍显示旧账号
                 var savedName = localStorage.getItem('userName');
                 if (savedName) {
-                    userInfo.userName = savedName || '未知用户';
-                } else {
-                    loadUserInfo().catch(function (e) {
-                        console.error('[ERROR] loadUserInfo', e);
-                    });
+                    userInfo.userName = savedName;
                 }
+                loadUserInfo().catch(function (e) {
+                    console.error('[ERROR] loadUserInfo', e);
+                });
 
                 // 监听子页面请求语言
                 window.addEventListener('message', (event) => {

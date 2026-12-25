@@ -1,0 +1,58 @@
+@{
+    Layout = "_LayoutModelEP";
+    ViewData["Title"] = "单点登录提示";
+    var errorText = ViewData["ErrorText"] as string;
+    if (string.IsNullOrWhiteSpace(errorText))
+    {
+        errorText = "身份验证失败，请从平台重新进入";
+    }
+}
+@section Styles {
+    <link href="~/css/Home/home-login.css" rel="stylesheet" />
+    <style>
+        .sso-error-container {
+            width: 460px;
+        }
+
+        .sso-error-message {
+            margin-top: 20px;
+            padding: 16px 18px;
+            background: #fef0f0;
+            border: 1px solid #fde2e2;
+            border-radius: 8px;
+            color: #f56c6c;
+            font-size: 15px;
+            line-height: 1.6;
+            text-align: center;
+            word-break: break-word;
+        }
+
+        .sso-error-actions {
+            margin-top: 28px;
+            text-align: center;
+        }
+
+        .sso-back-btn {
+            display: inline-block;
+            padding: 10px 32px;
+            background: #003399;
+            color: #ffffff;
+            font-size: 15px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .sso-back-btn:hover {
+            background: #002b80;
+            color: #ffffff;
+        }
+    </style>
+}
+<div class="login-container sso-error-container">
+    <div class="login-title">单点登录失败</div>
+    <div class="login-subtitle">节段拼装梁预制安装线形控制平台</div>
+    <div class="sso-error-message">@errorText</div>
+    <div class="sso-error-actions">
+        <a class="sso-back-btn" href="/Home/Login">返回登录页</a>
+    </div>
+</div>

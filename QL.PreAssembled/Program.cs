@@ -43,8 +43,17 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
                 }
                 else
                 {
-                    // 如果是页面请求，重定向到登录页面
-                    context.Response.Redirect(context.RedirectUri);
+                    // 未登录且请求带入站 Token 时，兜底跳转到单点登录入口
+                    var token = context.Request.Query["Token"].ToString();
+                    if (!string.IsNullOrWhiteSpace(token))
+                    {
+                        context.Response.Redirect("/Home/SsoRedirect?Token=" + Uri.EscapeDataString(token));
+                    }
+                    else
+                    {
+                        // 如果是页面请求，重定向到登录页面
+                        context.Response.Redirect(context.RedirectUri);
+                    }
                 }
                 return Task.CompletedTask;
             },

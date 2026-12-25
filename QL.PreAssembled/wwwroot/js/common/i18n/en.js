@@ -482,6 +482,7 @@ var enMessages = {
             confirmPasswordPlaceholder: 'Please enter password again',
             rolePlaceholder: 'Please select roles (multiple allowed)',
             mobilePlaceholder: 'Please enter mobile number',
+            mobileRequired: 'Please enter mobile number',
             emailPlaceholder: 'Please enter email',
             // Query user dialog
             queryUser: 'Query User',
